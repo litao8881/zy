@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>中华中医名家人物介绍网站｜高保真原型图</title>
+  <style>
+    :root {
+      --bg: #eef2f4;
+      --paper: rgba(255,255,255,.72);
+      --ink: #14242c;
+      --muted: #6f7f86;
+      --line: rgba(20,36,44,.12);
+      --deep: #123844;
+      --cyan: #5fa5a5;
+      --mist: #d9e7e6;
+      --gold: #b99a5f;
+      --shadow: 0 28px 80px rgba(18,56,68,.16);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(95,165,165,.34), transparent 28%),
+        radial-gradient(circle at 86% 12%, rgba(185,154,95,.20), transparent 24%),
+        linear-gradient(135deg, #f8faf9 0%, #e8eef0 48%, #f7f4ec 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .42;
+      background-image:
+        linear-gradient(rgba(18,56,68,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(18,56,68,.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+    }
+
+    .shell {
+      width: min(1440px, calc(100vw - 40px));
+      margin: 0 auto;
+      padding: 34px 0 70px;
+    }
+
+    .cover {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-bottom: 30px;
+    }
+
+    .hero-card,
+    .side-card,
+    .prototype-section {
+      border: 1px solid rgba(255,255,255,.72);
+      background: linear-gradient(140deg, rgba(255,255,255,.78), rgba(255,255,255,.46));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(22px);
+      border-radius: var(--radius);
+    }
+
+    .hero-card {
+      position: relative;
+      min-height: 340px;
+      padding: 44px;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      right: -80px;
+      top: -90px;
+      border-radius: 999px;
+      border: 1px solid rgba(18,56,68,.12);
+      background:
+        radial-gradient(circle, rgba(255,255,255,.86) 0 28%, transparent 29%),
+        conic-gradient(from 70deg, rgba(95,165,165,.08), rgba(185,154,95,.28), rgba(18,56,68,.08), rgba(95,165,165,.08));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 34px;
+      padding: 0 14px;
+      border: 1px solid rgba(18,56,68,.13);
+      border-radius: 999px;
+      background: rgba(255,255,255,.54);
+      color: var(--deep);
+      font-size: 13px;
+      letter-spacing: .08em;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 6px rgba(185,154,95,.12);
+    }
+
+    h1 {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 28px 0 18px;
+      font-size: clamp(38px, 6vw, 82px);
+      line-height: .98;
+      letter-spacing: -.08em;
+      font-weight: 900;
+    }
+
+    .lead {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0;
+      color: #496067;
+      font-size: 18px;
+      line-height: 1.9;
+    }
+
+    .tags {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    .tag {
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: #25464e;
+      background: rgba(217,231,230,.66);
+      border: 1px solid rgba(18,56,68,.08);
+      font-size: 13px;
+    }
+
+    .side-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 12px;
+    }
+
+    .spec {
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.55);
+      border: 1px solid var(--line);
+    }
+
+    .spec b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--deep);
+      font-size: 22px;
+    }
+
+    .spec span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .palette {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.52);
+      border: 1px solid var(--line);
+    }
+
+    .swatch {
+      flex: 1;
+      height: 48px;
+      border-radius: 16px;
+      border: 1px solid rgba(0,0,0,.06);
+    }
+
+    .nav-tabs {
+      position: sticky;
+      top: 14px;
+      z-index: 10;
+      display: flex;
+      gap: 10px;
+      padding: 10px;
+      margin: 0 0 26px;
+      border: 1px solid rgba(255,255,255,.76);
+      border-radius: 999px;
+      background: rgba(248,250,249,.72);
+      box-shadow: 0 20px 60px rgba(18,56,68,.12);
+      backdrop-filter: blur(18px);
+    }
+
+    .tab {
+      border: 0;
+      cursor: pointer;
+      padding: 13px 20px;
+      border-radius: 999px;
+      background: transparent;
+      color: #496067;
+      font: inherit;
+      transition: .25s ease;
+    }
+
+    .tab.active {
+      color: white;
+      background: linear-gradient(135deg, #163c47, #416c72);
+      box-shadow: 0 10px 30px rgba(18,56,68,.22);
+    }
+
+    .prototype-section {
+      display: none;
+      padding: 24px;
+      margin-bottom: 28px;
+    }
+
+    .prototype-section.active { display: block; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin: 8px 4px 22px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: -.04em;
+    }
+
+    .section-head p {
+      max-width: 620px;
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .screen {
+      position: relative;
+      overflow: hidden;
+      border-radius: 30px;
+      background: #f9fbfa;
+      border: 1px solid rgba(18,56,68,.10);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.88);
+    }
+
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 46px;
+      padding: 0 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.66);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #d8dfe1;
+    }
+
+    .url {
+      margin-left: 10px;
+      padding: 8px 14px;
+      min-width: 280px;
+      border-radius: 999px;
+      color: #789;
+      background: rgba(238,242,244,.72);
+      font-size: 12px;
+    }
+
+    .site {
+      min-height: 740px;
+      background:
+        radial-gradient(circle at 82% 18%, rgba(95,165,165,.16), transparent 28%),
+        linear-gradient(180deg, #fbfcfb 0%, #edf4f3 100%);
+    }
+
+    .site-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 48px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: -.03em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      color: white;
+      background: linear-gradient(135deg, #163c47, #7caeaa);
+      box-shadow: 0 12px 30px rgba(18,56,68,.22);
+    }
+
+    .site-links {
+      display: flex;
+      gap: 28px;
+      color: #526970;
+      font-size: 14px;
+    }
+
+    .hero-preview {
+      position: relative;
+      margin: 18px 48px 28px;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      padding: 58px;
+      border-radius: 40px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 22%, rgba(185,154,95,.28), transparent 28%),
+        radial-gradient(circle at 18% 78%, rgba(95,165,165,.22), transparent 32%),
+        linear-gradient(135deg, rgba(255,255,255,.84), rgba(217,231,230,.58));
+      border: 1px solid rgba(18,56,68,.10);
+      box-shadow: 0 24px 70px rgba(18,56,68,.12);
+    }
+
+    .hero-preview::after {
+      content: "";
+      position: absolute;
+      inset: 24px;
+      border: 1px solid rgba(18,56,68,.08);
+      border-radius: 30px;
+      pointer-events: none;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-copy h3 {
+      margin: 0 0 18px;
+      max-width: 860px;
+      font-size: 58px;
+      line-height: 1.05;
+      letter-spacing: -.08em;
+    }
+
+    .hero-copy p {
+      width: min(760px, 100%);
+      margin: 0;
+      color: #60747a;
+      font-size: 17px;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-weight: 700;
+      color: white;
+      background: #143b45;
+      box-shadow: 0 14px 36px rgba(18,56,68,.20);
+    }
+
+    .btn.secondary {
+      color: #24464e;
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(18,56,68,.12);
+      box-shadow: none;
+    }
+
+    .portrait-orbit {
+      position: relative;
+      height: 390px;
+      border-radius: 42px;
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(18,56,68,.12), rgba(255,255,255,.78)),
+        radial-gradient(circle at 55% 36%, rgba(185,154,95,.32), transparent 32%);
+      border: 1px solid rgba(18,56,68,.10);
+    }
+
+    .portrait-orbit::before,
+    .portrait-orbit::after {
+      content: "";
+      position: absolute;
+      inset: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(18,56,68,.12);
+    }
+
+    .portrait-orbit::after {
+      inset: 86px;
+      border-style: dashed;
+      transform: rotate(-18deg);
+    }
+
+    .floating-name {
+      position: absolute;
+      inset: auto 28px 28px 28px;
+      padding: 18px;
+      border-radius: 24px;
+      color: white;
+      background: rgba(18,56,68,.72);
+      backdrop-filter: blur(12px);
+    }
+
+    .character-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0,1fr));
+      gap: 18px;
+      padding: 20px 48px 56px;
+    }
+
+    .home-gateway {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 18px;
+      padding: 8px 48px 28px;
+    }
+
+    .gateway-card {
+      min-height: 210px;
+      padding: 26px;
+      border-radius: 30px;
+      background: rgba(255,255,255,.70);
+      border: 1px solid rgba(18,56,68,.10);
+      box-shadow: 0 18px 46px rgba(18,56,68,.08);
+    }
+
+    .gateway-card strong {
+      display: block;
+      margin: 14px 0 10px;
+      font-size: 24px;
+      letter-spacing: -.04em;
+      color: var(--deep);
+    }
+
+    .gateway-card span {
+      color: #60747a;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .home-section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      padding: 10px 48px 12px;
+    }
+
+    .home-section-title h4 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -.04em;
+    }
+
+    .home-section-title p {
+      margin: 6px 0 0;
+      color: #72858a;
+      line-height: 1.7;
+    }
+
+    .home-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 18px;
+      padding: 0 48px 56px;
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+
+    .filter-chip {
+      padding: 16px 18px;
+      border-radius: 22px;
+      color: #31555d;
+      background: rgba(217,231,230,.72);
+      border: 1px solid rgba(18,56,68,.08);
+      font-size: 14px;
+    }
+
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .person-card {
+      position: relative;
+      min-height: 230px;
+      padding: 18px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: rgba(255,255,255,.68);
+      border: 1px solid rgba(18,56,68,.10);
+      box-shadow: 0 18px 40px rgba(18,56,68,.08);
+      transition: .3s ease;
+    }
+
+    .person-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 28px 70px rgba(18,56,68,.18);
+    }
+
+    .avatar {
+      display: grid;
+      place-items: center;
+      height: 112px;
+      margin-bottom: 18px;
+      border-radius: 24px;
+      color: rgba(18,56,68,.78);
+      font-size: 34px;
+      font-weight: 900;
+      background:
+        radial-gradient(circle at 52% 24%, rgba(255,255,255,.84), transparent 26%),
+        linear-gradient(145deg, rgba(217,231,230,.92), rgba(236,226,205,.72));
+    }
+
+    .person-card h4 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      letter-spacing: -.04em;
+    }
+
+    .person-card p {
+      margin: 0 0 12px;
+      color: #74858b;
+      font-size: 13px;
+    }
+
+    .pill {
+      display: inline-flex;
+      padding: 7px 10px;
+      border-radius: 999px;
+      color: #29535b;
+      background: rgba(217,231,230,.78);
+      font-size: 12px;
+    }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 38px;
+      padding: 42px 48px 58px;
+    }
+
+    .detail-figure {
+      position: sticky;
+      top: 80px;
+      height: 560px;
+      border-radius: 42px;
+      background:
+        radial-gradient(circle at 50% 26%, rgba(185,154,95,.30), transparent 30%),
+        linear-gradient(160deg, #eaf2f1, #fbf6ec);
+      border: 1px solid rgba(18,56,68,.12);
+      overflow: hidden;
+    }
+
+    .detail-figure .avatar {
+      height: 330px;
+      margin: 36px;
+      border-radius: 34px;
+      font-size: 88px;
+    }
+
+    .info-chip {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 28px;
+      padding: 22px;
+      border-radius: 28px;
+      color: white;
+      background: rgba(18,56,68,.74);
+      backdrop-filter: blur(16px);
+    }
+
+    .content-panel {
+      display: grid;
+      gap: 18px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 6px;
+    }
+
+    .title-row h3 {
+      margin: 0;
+      font-size: 50px;
+      letter-spacing: -.08em;
+    }
+
+    .module {
+      padding: 26px;
+      border-radius: 28px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(18,56,68,.09);
+    }
+
+    .module h4 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      letter-spacing: -.03em;
+    }
+
+    .module p {
+      margin: 0;
+      color: #5d7177;
+      line-height: 1.9;
+    }
+
+    .catalog-layout,
+    .category-layout,
+    .knowledge-layout {
+      padding: 42px 48px 58px;
+    }
+
+    .info-hero {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 28px;
+      margin-bottom: 22px;
+    }
+
+    .info-hero h3 {
+      margin: 0;
+      font-size: 52px;
+      line-height: 1.08;
+      letter-spacing: -.08em;
+    }
+
+    .info-hero p {
+      color: #60747a;
+      line-height: 1.9;
+    }
+
+    .people-grid,
+    .category-grid,
+    .knowledge-grid,
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 18px;
+    }
+
+    .people-grid {
+      grid-template-columns: repeat(5, minmax(0,1fr));
+    }
+
+    .knowledge-grid,
+    .category-grid {
+      grid-template-columns: repeat(2, minmax(0,1fr));
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    .info-tile,
+    .category-tile,
+    .knowledge-tile,
+    .era-tile {
+      min-height: 190px;
+      padding: 24px;
+      border-radius: 28px;
+      background: rgba(255,255,255,.72);
+      border: 1px solid rgba(18,56,68,.09);
+    }
+
+    .people-grid .person-card {
+      min-height: 250px;
+    }
+
+    .knowledge-tile,
+    .category-tile {
+      min-height: 230px;
+    }
+
+    .era-tile {
+      min-height: 150px;
+      background: linear-gradient(145deg, rgba(255,255,255,.78), rgba(217,231,230,.56));
+    }
+
+    .info-tile b,
+    .category-tile b,
+    .knowledge-tile b,
+    .era-tile b {
+      display: block;
+      margin-bottom: 12px;
+      color: var(--deep);
+      font-size: 21px;
+    }
+
+    .info-tile span,
+    .category-tile span,
+    .knowledge-tile span,
+    .era-tile span {
+      color: #687b81;
+      line-height: 1.8;
+    }
+
+    .mobile-wrap {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 34px;
+      align-items: center;
+      padding: 24px 40px 42px;
+    }
+
+    .phone {
+      width: 360px;
+      height: 760px;
+      padding: 14px;
+      border-radius: 46px;
+      background: #14242c;
+      box-shadow: 0 32px 90px rgba(18,36,44,.30);
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 34px;
+      background: linear-gradient(180deg, #fbfcfb, #edf4f3);
+    }
+
+    .mobile-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .mobile-hero {
+      padding: 20px;
+    }
+
+    .mobile-hero h3 {
+      margin: 12px 0;
+      font-size: 36px;
+      line-height: 1.05;
+      letter-spacing: -.08em;
+    }
+
+    .mobile-hero p {
+      color: #64777c;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .mobile-card {
+      margin: 12px 20px;
+      padding: 14px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.76);
+      border: 1px solid rgba(18,56,68,.08);
+    }
+
+    .mobile-card .avatar {
+      height: 96px;
+      margin-bottom: 12px;
+      font-size: 28px;
+    }
+
+    .notes {
+      display: grid;
+      gap: 14px;
+    }
+
+    .note {
+      padding: 20px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.68);
+      border: 1px solid rgba(18,56,68,.08);
+      color: #5b7076;
+      line-height: 1.8;
+    }
+
+    .note b {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--deep);
+    }
+
+    .annotation {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: #31555d;
+      background: rgba(217,231,230,.72);
+      font-size: 12px;
+    }
+
+    .footer {
+      margin-top: 26px;
+      color: #7a8a90;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (max-width: 1100px) {
+      .cover,
+      .hero-preview,
+      .detail-layout,
+      .info-hero,
+      .mobile-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .character-grid,
+      .home-gateway,
+      .home-preview-grid,
+      .filter-row,
+      .formula-grid,
+      .people-grid,
+      .knowledge-grid,
+      .category-grid,
+      .info-grid,
+      .timeline {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+
+      .detail-figure { position: relative; top: auto; }
+    }
+
+    @media (max-width: 720px) {
+      .shell { width: min(100vw - 20px, 1440px); padding-top: 14px; }
+      .hero-card { padding: 28px; }
+      .side-card, .prototype-section { padding: 16px; }
+      .nav-tabs { overflow-x: auto; border-radius: 24px; }
+      .tab { white-space: nowrap; }
+      .section-head { display: block; }
+      .site-nav, .hero-preview, .character-grid, .home-gateway, .home-preview-grid, .home-section-title, .detail-layout, .catalog-layout, .knowledge-layout, .category-layout { padding-left: 20px; padding-right: 20px; }
+      .hero-copy h3, .title-row h3, .info-hero h3 { font-size: 38px; }
+      .character-grid, .home-gateway, .home-preview-grid, .filter-row, .formula-grid, .people-grid, .knowledge-grid, .category-grid, .info-grid, .timeline, .spec-grid { grid-template-columns: 1fr; }
+      .site-links { display: none; }
+      .phone { width: 100%; max-width: 360px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="cover">
+      <div class="hero-card">
+        <div class="eyebrow">高保真原型图 / 静态网站 MVP</div>
+        <h1>中华中医文化科普馆</h1>
+        <p class="lead">基于最终方向生成的原型：以古代名家为线索，系统展示中医人物、中医知识与中医分类，核心页面为首页、名家介绍、人物详情、中医知识、中医分类。</p>
+        <div class="tags">
+          <span class="tag">极简现代</span>
+          <span class="tag">深海青 × 雅灰白</span>
+          <span class="tag">毛玻璃卡片</span>
+          <span class="tag">纯静态 HTML</span>
+          <span class="tag">响应式布局</span>
+        </div>
+      </div>
+      <aside class="side-card">
+        <div class="spec-grid">
+          <div class="spec"><b>5</b><span>核心页面：首页、名家介绍、人物详情、中医知识、中医分类</span></div>
+          <div class="spec"><b>10</b><span>扩展人物：覆盖先秦至明清多位中医名家</span></div>
+          <div class="spec"><b>0</b><span>无后端、无数据库、无依赖</span></div>
+          <div class="spec"><b>全端</b><span>桌面端、平板、手机均可适配</span></div>
+        </div>
+        <div class="palette" aria-label="设计色板">
+          <span class="swatch" style="background:#fbfcfb"></span>
+          <span class="swatch" style="background:#d9e7e6"></span>
+          <span class="swatch" style="background:#5fa5a5"></span>
+          <span class="swatch" style="background:#123844"></span>
+          <span class="swatch" style="background:#b99a5f"></span>
+        </div>
+      </aside>
+    </section>
+
+    <nav class="nav-tabs" aria-label="原型页面切换">
+      <button class="tab active" data-target="home">首页原型</button>
+      <button class="tab" data-target="people">名家介绍</button>
+      <button class="tab" data-target="detail">人物详情</button>
+      <button class="tab" data-target="knowledge">中医知识</button>
+      <button class="tab" data-target="category">中医分类</button>
+      <button class="tab" data-target="mobile">移动端示意</button>
+    </nav>
+
+    <section id="home" class="prototype-section active">
+      <div class="section-head">
+        <div>
+          <span class="annotation">index.html</span>
+          <h2>首页：中医文化科普入口</h2>
+          <p>首页只负责说明网站主题和分流路径，不承载完整人物列表或完整知识内容，避免和内页重复。</p>
+        </div>
+      </div>
+      <div class="screen">
+        <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">/index.html</span></div>
+        <div class="site">
+          <header class="site-nav">
+            <div class="brand"><span class="brand-mark">医</span>中医科普馆</div>
+            <div class="site-links"><span>首页</span><span>名家介绍</span><span>中医知识</span><span>中医分类</span></div>
+          </header>
+          <section class="hero-preview">
+            <div class="hero-copy">
+              <span class="eyebrow">传统文化 × 现代视觉</span>
+              <h3>中华中医文化科普馆</h3>
+              <p>从古代名家出发，进入中医基础知识与分类脉络。首页只做导览，让用户快速选择“看人物”“学知识”或“看分类”。</p>
+              <div class="hero-actions">
+                <button class="btn">浏览名家</button>
+                <button class="btn secondary">学习中医知识</button>
+              </div>
+            </div>
+          </section>
+          <section class="home-gateway">
+            <article class="gateway-card"><span class="annotation">入口 01</span><strong>名家介绍</strong><span>查看古代中医名家的生平、著作、贡献和关联知识，点击人物进入详情页。</span></article>
+            <article class="gateway-card"><span class="annotation">入口 02</span><strong>中医知识</strong><span>解释四诊方法、阴阳五行、经络脏腑、经典著作等基础概念。</span></article>
+            <article class="gateway-card"><span class="annotation">入口 03</span><strong>中医分类</strong><span>把中医拆解为基础理论、诊断、中药、方剂、针灸、养生和临床分科。</span></article>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="detail" class="prototype-section">
+      <div class="section-head">
+        <div>
+          <span class="annotation">detail.html</span>
+          <h2>人物详情页：完整介绍页</h2>
+          <p>详情页采用左侧沉浸式人物视觉、右侧模块化内容阅读的布局，突出人物基础信息、代表著作、医学成就和历史贡献。</p>
+        </div>
+      </div>
+      <div class="screen">
+        <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">/detail.html?person=zhang-zhongjing</span></div>
+        <div class="site">
+          <header class="site-nav">
+            <div class="brand"><span class="brand-mark">医</span>中医科普馆</div>
+            <div class="site-links"><span>首页</span><span>名家介绍</span><span>中医知识</span><span>中医分类</span></div>
+          </header>
+          <section class="detail-layout">
+            <aside class="detail-figure">
+              <div class="avatar">张</div>
+              <div class="info-chip"><b>张仲景</b><br />东汉医学家，被后世尊为“医圣”</div>
+            </aside>
+            <div class="content-panel">
+              <div class="title-row">
+                <div>
+                  <span class="annotation">人物基础信息</span>
+                  <h3>张仲景</h3>
+                </div>
+                <button class="btn secondary">返回名家介绍</button>
+              </div>
+              <article class="module"><h4>生平简介</h4><p>张仲景生活于东汉末年，面对疫病流行与民生疾苦，系统总结临床经验，形成影响深远的中医辨证论治体系。</p></article>
+              <article class="module"><h4>代表著作</h4><p>《伤寒杂病论》奠定了中医临床诊疗的重要基础，后世整理为《伤寒论》《金匮要略》等经典。</p></article>
+              <article class="module"><h4>核心医学成就</h4><p>提出六经辨证与方证对应思想，将病因、症状、治法、方药组织为可学习、可传承的医学体系。</p></article>
+              <article class="module"><h4>历史贡献与影响</h4><p>其思想长期影响中医教育、临床实践和经典研究，被视为中国医学史上最重要的人物之一。</p></article>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="people" class="prototype-section">
+      <div class="section-head">
+        <div>
+          <span class="annotation">people.html / 名家介绍</span>
+          <h2>名家介绍：10 位中医历史人物</h2>
+          <p>名家介绍从原先 5 位扩展到 10 位，既覆盖经典医家，也加入针灸、儿科、温病、本草、方药等不同知识方向，方便后续做筛选和详情跳转。</p>
+        </div>
+      </div>
+      <div class="screen">
+        <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">/people.html</span></div>
+        <div class="site">
+          <header class="site-nav">
+            <div class="brand"><span class="brand-mark">医</span>中医科普馆</div>
+            <div class="site-links"><span>首页</span><span>名家介绍</span><span>中医知识</span><span>中医分类</span></div>
+          </header>
+          <section class="catalog-layout">
+            <div class="info-hero">
+              <div>
+                <span class="eyebrow">人物库扩展</span>
+                <h3>从经典医圣到温病大家，建立更完整的人物谱系</h3>
+                <p>每位人物卡片保留“姓名、朝代、身份标签、代表著作、核心贡献”五类信息。后续开发时可以将卡片与统一详情页绑定，实现同一模板展示不同人物资料。</p>
+              </div>
+              <div class="portrait-orbit" style="height:300px"><div class="floating-name">人物分类标签<br />医圣 / 药王 / 针灸 / 儿科 / 温病</div></div>
+            </div>
+            <div class="people-grid">
+              <article class="person-card"><div class="avatar">扁</div><h4>扁鹊</h4><p>春秋战国 · 医学奠基</p><span class="pill">望闻问切</span></article>
+              <article class="person-card"><div class="avatar">华</div><h4>华佗</h4><p>东汉 · 外科鼻祖</p><span class="pill">麻沸散</span></article>
+              <article class="person-card"><div class="avatar">张</div><h4>张仲景</h4><p>东汉 · 医圣</p><span class="pill">辨证论治</span></article>
+              <article class="person-card"><div class="avatar">孙</div><h4>孙思邈</h4><p>唐代 · 药王</p><span class="pill">医德思想</span></article>
+              <article class="person-card"><div class="avatar">李</div><h4>李时珍</h4><p>明代 · 本草巨著</p><span class="pill">本草纲目</span></article>
+              <article class="person-card"><div class="avatar">葛</div><h4>葛洪</h4><p>东晋 · 急症方药</p><span class="pill">肘后备急方</span></article>
+              <article class="person-card"><div class="avatar">皇</div><h4>皇甫谧</h4><p>魏晋 · 针灸经典</p><span class="pill">针灸甲乙经</span></article>
+              <article class="person-card"><div class="avatar">钱</div><h4>钱乙</h4><p>北宋 · 儿科体系</p><span class="pill">小儿药证直诀</span></article>
+              <article class="person-card"><div class="avatar">朱</div><h4>朱丹溪</h4><p>元代 · 滋阴学派</p><span class="pill">丹溪心法</span></article>
+              <article class="person-card"><div class="avatar">叶</div><h4>叶天士</h4><p>清代 · 温病学派</p><span class="pill">温热论</span></article>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="knowledge" class="prototype-section">
+      <div class="section-head">
+        <div>
+          <span class="annotation">knowledge.html / 中医知识</span>
+          <h2>中医知识：基础概念与经典脉络</h2>
+          <p>中医知识页用于解释基础概念，帮助用户从“认识人物”过渡到“理解中医文化”。内容以科普为主，不提供诊疗建议。</p>
+        </div>
+      </div>
+      <div class="screen">
+        <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">/knowledge.html</span></div>
+        <div class="site">
+          <header class="site-nav">
+            <div class="brand"><span class="brand-mark">医</span>中医科普馆</div>
+            <div class="site-links"><span>首页</span><span>名家介绍</span><span>中医知识</span><span>中医分类</span></div>
+          </header>
+          <section class="knowledge-layout">
+            <div class="info-hero">
+              <div>
+                <span class="eyebrow">知识科普模块</span>
+                <h3>把中医概念做成可阅读的知识卡片</h3>
+                <p>页面采用“知识卡片 + 发展脉络 + 科普提醒”的结构，避免大段堆文字，让用户快速理解四诊、阴阳五行、经络脏腑和经典著作。</p>
+              </div>
+              <div class="portrait-orbit" style="height:300px"><div class="floating-name">知识地图<br />理论 → 方法 → 人物 → 著作</div></div>
+            </div>
+            <div class="knowledge-grid">
+              <div class="knowledge-tile"><b>四诊方法</b><span>望、闻、问、切是中医获取病情信息的基础方法，可关联扁鹊等历史人物进行科普说明。</span></div>
+              <div class="knowledge-tile"><b>阴阳五行</b><span>阴阳用于解释动态平衡，五行用于描述木、火、土、金、水之间的生克关系。</span></div>
+              <div class="knowledge-tile"><b>经络脏腑</b><span>经络强调气血运行通路，脏腑强调人体功能系统，可与针灸知识形成关联。</span></div>
+              <div class="knowledge-tile"><b>经典著作</b><span>《黄帝内经》《伤寒杂病论》《千金方》《本草纲目》等典籍可作为知识索引。</span></div>
+            </div>
+            <div class="timeline">
+              <div class="era-tile"><b>先秦两汉</b><span>理论奠基、四诊发展，扁鹊、张仲景等人物形成早期医学高峰。</span></div>
+              <div class="era-tile"><b>魏晋隋唐</b><span>针灸、方药、医德思想继续发展，皇甫谧、葛洪、孙思邈具有代表性。</span></div>
+              <div class="era-tile"><b>宋元时期</b><span>儿科与学派思想更加成熟，钱乙、朱丹溪体现专科化和理论深化。</span></div>
+              <div class="era-tile"><b>明清时期</b><span>本草学、温病学影响深远，李时珍、叶天士强化药物与温病知识体系。</span></div>
+            </div>
+            <div class="info-grid">
+              <div class="info-tile"><b>科普提醒</b><span>所有内容定位为历史文化和基础知识科普，不替代医生诊断、治疗建议或用药指导。</span></div>
+              <div class="info-tile"><b>关联方式</b><span>知识点可以关联代表人物，例如张仲景对应辨证论治，李时珍对应本草知识。</span></div>
+              <div class="info-tile"><b>后续扩展</b><span>后续可增加知识标签筛选、人物与知识双向关联、经典著作导读等功能。</span></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="category" class="prototype-section">
+      <div class="section-head">
+        <div>
+          <span class="annotation">category.html / 中医分类</span>
+          <h2>中医分类：建立系统化知识结构</h2>
+          <p>中医分类页面用于把零散知识整理成清晰结构，让用户知道中医包含理论、诊断、中药、方剂、针灸、推拿、养生和临床分科等不同方向。</p>
+        </div>
+      </div>
+      <div class="screen">
+        <div class="browser-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="url">/category.html</span></div>
+        <div class="site">
+          <header class="site-nav">
+            <div class="brand"><span class="brand-mark">医</span>中医科普馆</div>
+            <div class="site-links"><span>首页</span><span>名家介绍</span><span>中医知识</span><span>中医分类</span></div>
+          </header>
+          <section class="category-layout">
+            <div class="info-hero">
+              <div>
+                <span class="eyebrow">分类导览</span>
+                <h3>把中医拆成可浏览的学科地图</h3>
+                <p>分类页不做复杂诊疗内容，而是用科普方式解释每个方向“研究什么、和哪些人物有关、适合跳转到哪些知识点”。</p>
+              </div>
+              <div class="portrait-orbit" style="height:300px"><div class="floating-name">学科地图<br />理论 / 诊断 / 药物 / 技法 / 养生</div></div>
+            </div>
+            <div class="category-grid">
+              <div class="category-tile"><b>中医基础理论</b><span>介绍阴阳、五行、气血津液、脏腑经络等基础概念，是理解其他中医内容的底层框架。</span></div>
+              <div class="category-tile"><b>中医诊断</b><span>围绕望闻问切和辨证方法展开，可关联扁鹊、张仲景，以及“四诊方法”“辨证论治”等知识卡片。</span></div>
+              <div class="category-tile"><b>中药学</b><span>介绍药物知识和本草传统，可关联李时珍、葛洪和《本草纲目》等内容。</span></div>
+              <div class="category-tile"><b>方剂学</b><span>解释经典方剂、配伍思想和君臣佐使，可关联张仲景、孙思邈及《伤寒杂病论》《千金方》。</span></div>
+              <div class="category-tile"><b>针灸学</b><span>介绍经络、穴位、针法和灸法，可关联皇甫谧、《针灸甲乙经》和经络脏腑知识。</span></div>
+              <div class="category-tile"><b>推拿按摩</b><span>以经络调理和手法基础为主，适合作为生活化科普分类，但需要避免写成具体治疗指导。</span></div>
+              <div class="category-tile"><b>中医养生</b><span>介绍顺应四时、饮食起居、情志调养等传统养生观，可关联孙思邈的医德与养生思想。</span></div>
+              <div class="category-tile"><b>中医临床分科</b><span>概览内科、妇科、儿科、骨伤科、温病学、伤寒学等方向，可关联钱乙、叶天士、张仲景等代表人物。</span></div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section id="mobile" class="prototype-section">
+      <div class="section-head">
+        <div>
+          <span class="annotation">Responsive</span>
+          <h2>移动端：首页适配示意</h2>
+          <p>移动端把横向布局收敛为单列信息流，保留品牌识别、核心标题、名家介绍、中医知识和中医分类入口。</p>
+        </div>
+      </div>
+      <div class="screen">
+        <div class="mobile-wrap">
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="mobile-nav"><span>中医科普馆</span><span>☰</span></div>
+              <div class="mobile-hero">
+                <span class="eyebrow">人物 × 知识 × 分类</span>
+                <h3>中华中医文化科普馆</h3>
+                <p>首页只做导览，进入名家介绍、中医知识或中医分类继续阅读。</p>
+                <button class="btn">开始学习</button>
+              </div>
+              <div class="mobile-card"><div class="avatar">人</div><b>名家介绍</b><p>查看中医历史人物和详情页</p></div>
+              <div class="mobile-card"><div class="avatar">知</div><b>中医知识</b><p>学习四诊、阴阳五行、经络脏腑</p></div>
+              <div class="mobile-card"><div class="avatar">类</div><b>中医分类</b><p>理解中医理论、诊断、针灸、养生等分类</p></div>
+            </div>
+          </div>
+          <div class="notes">
+            <div class="note"><b>导航策略</b>桌面端显示“首页、名家介绍、中医知识、中医分类”，移动端收敛为菜单按钮，避免顶部拥挤。</div>
+            <div class="note"><b>卡片策略</b>移动端首页保留三个核心入口，不重复展示完整人物列表和知识列表。</div>
+            <div class="note"><b>视觉策略</b>保留深海青、浅灰白、毛玻璃和低饱和金色点缀，使移动端仍然保持轻奢科技感。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer">原型依据“中华中医文化科普馆”方向生成，可作为后续 HTML+CSS+JS 开发的视觉与结构参考。</p>
+  </main>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const sections = document.querySelectorAll(".prototype-section");
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.target;
+        tabs.forEach(item => item.classList.remove("active"));
+        sections.forEach(section => section.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById(target).classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>

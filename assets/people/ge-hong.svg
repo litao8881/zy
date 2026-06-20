@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 720 720">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="62%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="52%" stop-color="#f4efe2"/>
+      <stop offset="100%" stop-color="#6f7d9b" stop-opacity="0.72"/>
+    </radialGradient>
+    <linearGradient id="robe" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#6f7d9b"/>
+      <stop offset="100%" stop-color="#123844"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#123844" flood-opacity="0.20"/>
+    </filter>
+  </defs>
+  <rect width="720" height="720" fill="#fbfcfb"/>
+  <circle cx="360" cy="360" r="316" fill="url(#bg)"/>
+  <path d="M128 580 C188 430 242 366 360 366 C478 366 532 430 592 580 C524 634 443 662 360 662 C277 662 196 634 128 580Z" fill="url(#robe)" filter="url(#shadow)"/>
+  <path d="M230 578 C274 472 318 410 360 370 C403 412 448 475 493 578" fill="none" stroke="#f7f2e9" stroke-width="28" stroke-linecap="round" opacity="0.84"/>
+  <path d="M280 236 C288 176 324 138 360 138 C396 138 432 176 440 236 C448 294 417 344 360 344 C303 344 272 294 280 236Z" fill="#e9d0ae"/>
+  <path d="M274 228 C282 154 320 108 360 108 C400 108 438 154 446 228 C416 204 389 194 360 194 C331 194 304 204 274 228Z" fill="#253d3c"/>
+  <path d="M260 174 C306 122 414 122 460 174" fill="none" stroke="#123844" stroke-width="22" stroke-linecap="round"/>
+  <rect x="286" y="116" width="148" height="58" rx="16" fill="#6f7d9b"/>
+  <path d="M238 174 L482 174" stroke="#b99a5f" stroke-width="14" stroke-linecap="round"/>
+  <path d="M184 178 C238 98 295 70 360 70 C425 70 482 98 536 178" fill="none" stroke="#6f7d9b" stroke-width="7" opacity="0.38"/>
+  <path d="M156 512 C216 488 262 490 314 520" fill="none" stroke="#b99a5f" stroke-width="6" opacity="0.45"/>
+  <path d="M404 520 C458 488 506 486 564 512" fill="none" stroke="#b99a5f" stroke-width="6" opacity="0.45"/>
+  <circle cx="360" cy="360" r="316" fill="none" stroke="#ffffff" stroke-width="18" opacity="0.86"/>
+  <text x="360" y="560" text-anchor="middle" font-size="54" font-weight="800" fill="#ffffff" font-family="Microsoft YaHei, SimHei, sans-serif">葛洪</text>
+  <text x="360" y="604" text-anchor="middle" font-size="25" fill="#f8efe0" font-family="Microsoft YaHei, SimHei, sans-serif">肘后备急</text>
+</svg>
